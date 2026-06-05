@@ -1,0 +1,61 @@
+name = "mac-7"
+version = "0.1.0"
+description = "MAC7 planning and implementation agent manifest for MBM AI Cloud."
+
+[project]
+mission = "Offline-first and online-capable desktop/web IDE, agent OS, academic workflow system, and heterogeneous compute platform for MBM University."
+primary_context = [
+  ".agent/CONTEXT.md",
+  ".agent/ARCHITECTURE.md",
+  ".agent/DECISIONS.md",
+  ".agent/ROADMAP.md",
+  ".agent/AGENT_HANDOFF.md",
+]
+
+[architecture]
+desktop = "Tauri 2"
+gateway = "Rust daemon"
+worker = "Rust worker daemon"
+campus_api = "FastAPI"
+ide = "TypeScript, Monaco, xterm.js"
+local_state = "SQLite"
+campus_state = "PostgreSQL, Redis, Qdrant"
+mpu = "Software scheduler over heterogeneous compute"
+
+[[agents]]
+id = "architect"
+purpose = "Owns system architecture, decision register, roadmap, and boundaries."
+skills = ["mac-7-architect"]
+capabilities = ["read", "plan", "write_docs"]
+
+[[agents]]
+id = "gateway-engineer"
+purpose = "Builds Rust gateway, CLI, local state, OpenAI-compatible API, and daemon lifecycle."
+skills = ["mac-7-architect"]
+capabilities = ["read", "write_code", "run_tests"]
+
+[[agents]]
+id = "ide-engineer"
+purpose = "Builds TypeScript IDE, Monaco editor, terminal, LSP bridge, and compiler task runner."
+skills = ["mac-7-architect"]
+capabilities = ["read", "write_code", "run_tests"]
+
+[[agents]]
+id = "mpu-engineer"
+purpose = "Builds worker daemon, hardware discovery, job scheduler, telemetry, and sandbox routing."
+skills = ["mac-7-architect"]
+capabilities = ["read", "write_code", "run_tests"]
+
+[[agents]]
+id = "campus-workflow-engineer"
+purpose = "Builds timetable, faculty assignment, student workflows, attendance, doubts, and admin approval flows."
+skills = ["mac-7-architect"]
+capabilities = ["read", "write_code", "run_tests"]
+
+[guardrails]
+separate_trust_tiers = true
+require_audit = true
+require_loop_guard = true
+require_budget = true
+require_approval_for_sensitive_actions = true
+restricted_data_online_routing = "deny_by_default"

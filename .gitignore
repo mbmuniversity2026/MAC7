@@ -1,0 +1,54 @@
+# Local research and scratch
+.research/
+*.log
+excalidraw.log
+
+# Environment and secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.crt
+secrets/
+
+# OS/editor
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+
+# Node/TypeScript
+node_modules/
+dist/
+build/
+.next/
+coverage/
+*.tsbuildinfo
+
+# Rust
+target/
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+.mypy_cache/
+
+# Tauri/package outputs
+src-tauri/target/
+*.msi
+*.exe
+*.dmg
+*.deb
+*.rpm
+*.AppImage
+
+# Local data
+data/
+models/
+uploads/
+*.sqlite
+*.sqlite3

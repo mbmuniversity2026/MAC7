@@ -1,0 +1,4 @@
+interface:
+  display_name: "MAC7 Architect"
+  short_description: "Plan MAC7 architecture and MPU systems."
+  default_prompt: "Use the MAC7 architecture context to plan or implement the next MAC feature."
